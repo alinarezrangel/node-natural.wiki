@@ -166,3 +166,14 @@ Each desktop manager can create and use his own atoms, but the reserved atoms ar
 * `bdygeometry` (`Atom.Geometry`): If set to anything else than `""`, it should be a valid CSS3 value for the `border-radius` property.
 
 Any of these atoms are required and it may not be implemented in the desktop environments.
+
+### NGraphWindowGetAtom ###
+
+**Note**: This technology is experimental and may not work correctly.
+
+```
+@[NoThrows]
+string|null NGraphWindowGetAtom(NaturalWindow window, string atom_name);
+```
+
+Gets an atom setted by `NGraphWindowSetAtom`.
