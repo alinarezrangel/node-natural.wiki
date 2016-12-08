@@ -1,6 +1,6 @@
 The NGraph (Natural Minimal Graphical API) provides you a desktop-independent way for write applications for Natural, they have a set of functions with only prototypes: the implementation is unknown but it have some requirements.
 
-## API Reference ##
+## API Reference (current version: 0.2) ##
 
 ### NGraphCreateWindow ###
 
@@ -177,3 +177,23 @@ string|null NGraphWindowGetAtom(NaturalWindow window, string atom_name);
 ```
 
 Gets an atom setted by `NGraphWindowSetAtom`.
+
+### NGraphWindowSetFocus ###
+
+```
+@[NoThrows]
+any NGraphWindowSetFocus(NaturalWindow window);
+```
+
+Push to window to the front and set it with focus.
+
+### NGraphDesktopNotify ###
+
+```
+@[NoThrows]
+any NGraphDesktopNotify(string title, string message, int priority);
+```
+
+Push a new desktop notify (generally, an toastbar modified).
+
+**Note**: The desktop notify is only for **very important** notifications, for simple notifications, use the toastbar (with timeout) or snackbar (waits for be closed).
