@@ -197,3 +197,13 @@ any NGraphDesktopNotify(string title, string message, int priority);
 Push a new desktop notify (generally, an toastbar modified).
 
 **Note**: The desktop notify is only for **very important** notifications, for simple notifications, use the toastbar (with timeout) or snackbar (waits for be closed).
+
+Priority table:
+
+Priority           | Value
+------------------ | ----------------
+Low (notification) | 0
+Normal             | 1
+High               | 2
+Warning            | 3
+Fatal error        | 4
