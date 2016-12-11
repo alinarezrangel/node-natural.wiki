@@ -207,3 +207,46 @@ Normal             | 1
 High               | 2
 Warning            | 3
 Fatal error        | 4
+Reserved           | 5
+
+### NGraphRequestPID ###
+
+```
+@[NoThrows, AlwaysReturn, StrongReturnType, NoApp]
+NaturalPID NGraphRequestPID(string appid, string appname);
+```
+
+This functions requests a UI-independent ProcessID for the client.
+
+### NGraphStoreDataInWindow ###
+
+```
+@[NoThrows]
+any NGraphStoreDataInWindow(NaturalWindow window, string key, string value);
+```
+
+Stores a string data in this window. Because some keys may be reserved, all your stored keys should start with `"application"`. The standard reserved keys are:
+
+* `"pid" [read-only]`: The window process ID.
+* `"title" [read-only]`: The window title.
+* `"defaultTop" [read-only]`: The window top (y) coordinate.
+* `"defaultLeft" [read-only]`: The window left (x) coordinate.
+* All window atoms.
+
+### NGraphLoadDataFromWindow ###
+
+```
+@[NoThrows, AlwaysReturn, StrongReturnType]
+string NGraphLoadDataFromWindow(NaturalWindow window, string key);
+```
+
+Gets a data setted by `NGraphStoreDataInWindow`, or a standard key value.
+
+### NGraphOpenApplication ###
+
+```
+@[NoThrows, AlwaysReturn]
+any NGraphOpenApplication(string appid, array<any> args);
+```
+
+Opens an application created using `NGraphCreateApplication` searchng by it's appid. The application is opened with the arguments `args` and the returned app value is returned here.
